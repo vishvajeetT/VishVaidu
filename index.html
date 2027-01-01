@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--night:#10090d;--wine:#360b17;--red:#a91d36;--red2:#e13c50;--cream:#f4e9e4;--muted:#c8b5b2;--gold:#c9a36a;--line:#7b3a45}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:"DM Sans",sans-serif;line-height:1.65}body.locked{overflow:hidden}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:"DM Sans",sans-serif;line-height:1.65}body.locked{overflow:hidden}body.entry-active{height:100vh;overflow:hidden}body.entry-active .cinema,body.entry-active .music{visibility:hidden!important;pointer-events:none!important}
 a{color:inherit}.page{overflow:hidden;background:#120b10}
 .kicker{font-size:.65rem;letter-spacing:.32em;text-transform:uppercase;color:#d8b6a9}
 h1,h2,h3,.serif{font-family:"Cinzel",serif;font-weight:500;letter-spacing:.035em}
@@ -119,6 +119,21 @@ footer{text-align:center;padding:24px;color:#806b70;background:#08080b;font-size
 /* Scroll-driven invitation: every cinematic scene is a full page section. */
 html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{overflow-x:hidden}.cinema{position:relative;inset:auto;z-index:1;display:block;overflow:visible;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transition:none}.cinema-scene{position:relative;inset:auto;display:grid;min-height:100svh;width:100%;opacity:1!important;visibility:visible!important;transform:none!important;transition:none;scroll-snap-align:start;padding:70px 22px 86px}.cinema-scene:not(.active){opacity:1!important;visibility:visible!important}.cinema-controls{display:none!important}.page{display:none!important}.cinema-scene.scene-six{display:block;min-height:100svh;padding-top:80px;padding-bottom:60px}.cinema-scene.scene-six>.scene-copy{margin:0 auto 20px}.cinema-scene.scene-six .venue,.cinema-scene.scene-six .rsvp{display:block;position:relative;max-width:760px;margin:18px auto;padding:28px 22px;background:#10090dcc;border:1px solid #8b4651}.cinema-scene.scene-six .venue h2,.cinema-scene.scene-six .rsvp h2{font-family:Cinzel,serif}.cinema-scene.scene-six .rsvp-box{max-width:560px;margin:18px auto 0}.cinema-scene.scene-six .venue-card{margin:18px auto 0}.cinema-scene.scene-six .section-inner{max-width:900px}.cinema-scene.scene-six .venue,.cinema-scene.scene-six .rsvp{padding:20px}.cinema-scene.scene-six .venue{background:transparent;border:0}.cinema-scene.scene-six .rsvp{background:#10090dcc}.cinema-scene.scene-six .venue h2{font-size:clamp(1.5rem,4vw,2.5rem)}.cinema-scene.scene-six .venue-card{background:#10090dcc;border-color:#8b4651}.cinema-scene.scene-six .rsvp-contact{color:#f1d5cb}.cinema-scene.scene-six .rsvp-box{background:#10090dcc;border-color:#8b4651}.cinema-scene.scene-six .rsvp-box input,.cinema-scene.scene-six .rsvp-box select{background:#21131a;color:#fff}.cinema-scene.scene-six .rsvp-box .submit{background:#a51c36;color:#fff}.cinema-scene.scene-six .venue .kicker,.cinema-scene.scene-six .rsvp .kicker{text-align:center}@media(max-width:600px){.cinema-scene{padding:60px 16px 80px}.cinema-scene.scene-six{padding:60px 12px}.cinema-scene.scene-six .venue,.cinema-scene.scene-six .rsvp{padding:14px}}
 
+/* Tap-to-enter opening screen */
+.tap-entry{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:#080509 url("tap-entry-cinematic.png") center center/contain no-repeat;transition:opacity .9s ease,visibility .9s ease}
+.tap-entry::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 18%,#e43b4d22,transparent 42%),linear-gradient(0deg,#05040799,transparent 48%);pointer-events:none}
+.tap-entry.leaving{opacity:0;visibility:hidden;pointer-events:none}
+.tap-entry-inner{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;opacity:1;pointer-events:none}
+.tap-entry-monogram{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-56%);font-family:"Cinzel",serif;font-size:clamp(13rem,48vw,28rem);font-weight:600;letter-spacing:-.12em;line-height:1;color:#f6d9d0;opacity:.12;white-space:nowrap;text-shadow:0 0 55px #e23b5144;pointer-events:none}
+.tap-entry-eyebrow{position:relative;font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;color:#f0c9bd;text-shadow:0 2px 15px #000}
+.tap-entry-title{position:relative;margin:22px 0 12px;font-family:"Cinzel",serif;font-size:clamp(2.5rem,8vw,5.3rem);font-weight:500;line-height:1.04;letter-spacing:.04em;color:#fff0e9;text-shadow:0 5px 30px #000}
+.tap-entry-names{position:relative;font-family:"Cormorant Garamond",serif;font-size:clamp(1.35rem,4vw,2rem);letter-spacing:.14em;color:#f0d0c6;text-shadow:0 3px 18px #000}
+.tap-entry-date{position:relative;margin-top:22px;font-family:"Cinzel",serif;font-size:.8rem;letter-spacing:.25em;color:#f1c9bd}
+.tap-entry-button{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;color:transparent;font-size:0;cursor:pointer;box-shadow:none;pointer-events:auto;transition:none}
+.tap-entry-button:hover{background:transparent;filter:none}
+.tap-entry-button:focus-visible{outline:2px solid #fff0d8;outline-offset:3px;border-radius:20px}
+@media(max-width:600px){.tap-entry{background-size:contain}}
+@media(prefers-reduced-motion:reduce){.tap-entry,.tap-entry-button{transition:none}}
 </style>
 <style>
 /* Scroll-first cinematic presentation */
@@ -138,8 +153,25 @@ html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{overflow-x:hidden}
 .whatsapp-contact:hover,.whatsapp-contact:focus-visible{background:#185239;border-color:#79c99a;outline:2px solid #79c99a;outline-offset:3px}
 .whatsapp-contact span{font-size:1.2rem}
 </style>
+
+
+
+
+<style>
+/* Keep every invitation scene completely out of view until entry is pressed. */
+body.entry-active { overflow:hidden !important; height:100svh !important; }
+body.entry-active #cinema, body.entry-active #musicToggle, body.entry-active .page { display:none !important; visibility:hidden !important; pointer-events:none !important; }
+body.entry-active .tap-entry { display:grid !important; position:fixed !important; inset:0 !important; z-index:2147483000 !important; background-color:#080509 !important; background-image:url("tap-entry-cinematic.png") !important; background-position:center center !important; background-size:contain !important; background-repeat:no-repeat !important; }
+</style>
+
 </head>
-<body>
+<body class="entry-active">
+<div class="tap-entry" id="tapEntry" role="dialog" aria-modal="true" aria-label="Wedding invitation entry">
+  <div class="tap-entry-inner">
+    <!-- The artwork contains the lettering; the full-screen transparent button makes it tappable without adding duplicate text. -->
+    <button class="tap-entry-button" id="tapToEnter" type="button" aria-label="Tap to enter the wedding invitation">Tap to enter</button>
+  </div>
+</div>
 <div class="cinema" id="cinema" aria-label="Cinematic wedding announcement">
   <div class="cinema-scene scene-one active">
     <div class="scene-vignette"></div>
@@ -342,6 +374,12 @@ const target=new Date("2027-02-11T12:34:00+05:30").getTime();
 function updateCountdown(){const d=Math.max(0,target-Date.now());const v={days:Math.floor(d/86400000),hours:Math.floor(d/3600000)%24,minutes:Math.floor(d/60000)%60,seconds:Math.floor(d/1000)%60};for(const [k,n] of Object.entries(v))document.getElementById(k).textContent=String(n).padStart(2,"0")}
 updateCountdown();setInterval(updateCountdown,1000);
 const audio=document.getElementById("weddingMusic"),toggle=document.getElementById("musicToggle");let playing=false, musicStarted=false, resumeOnReturn=false;
+const tapEntry=document.getElementById("tapEntry"),tapToEnter=document.getElementById("tapToEnter");
+tapToEnter.addEventListener("click",async()=>{
+  await playMusic();
+  tapEntry.classList.add("leaving");
+  window.setTimeout(()=>{tapEntry.remove();document.body.classList.remove("entry-active");window.scrollTo(0,0)},950);
+});
 async function playMusic(){try{await audio.play();playing=true;musicStarted=true;resumeOnReturn=false;toggle.textContent="♫ Pause music";return true}catch(e){playing=false;toggle.textContent="♫ Tap to resume music";return false}}
 function pauseMusic(){resumeOnReturn=false;audio.pause();playing=false;toggle.textContent="♫ Play music"}
 // Pause while the visitor is away, then try to resume only if music was
@@ -361,13 +399,7 @@ window.addEventListener("pageshow",resumeWhenPageReturns);
 audio.addEventListener("pause",()=>{playing=false;if(!resumeOnReturn)toggle.textContent="♫ Play music"});
 audio.addEventListener("play",()=>{playing=true;toggle.textContent="♫ Pause music"});
 toggle.addEventListener("click",()=>playing?pauseMusic():playMusic());
-// Try after one second. Browsers that block audible autoplay will start
-// playback on the visitor's first genuine interaction with the page.
-window.setTimeout(()=>{if(!musicStarted)playMusic()},1000);
-const startOnInteraction=()=>{if(!musicStarted){playMusic()}window.removeEventListener("pointerdown",startOnInteraction);window.removeEventListener("keydown",startOnInteraction);window.removeEventListener("touchstart",startOnInteraction)};
-window.addEventListener("pointerdown",startOnInteraction,{passive:true});
-window.addEventListener("touchstart",startOnInteraction,{passive:true});
-window.addEventListener("keydown",startOnInteraction);
+// Music starts from the Tap to Enter button, which provides a genuine user gesture.
 // Keep all six scenes in the document flow: visitors move through them by scrolling.
 const sceneSix=document.querySelector(".cinema-scene.scene-six");
 const venueSection=document.querySelector(".page .venue");
@@ -400,4 +432,4 @@ form.addEventListener("submit",async e=>{
 });
 </script>
 </body>
-</html>
+
