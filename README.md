@@ -1,14 +1,6 @@
-# Vishvajeet & Vaidehi — Animated Scroll Invitation
+# Vishvajeet & Vaidehi — Animated Scroll Wedding Invitation
 
-Six full-screen scenes form one continuous invitation. Scroll down to move between scenes; no timed slideshow. Animated bat-flight GIF overlays, drifting atmospheric layers, a moving bat signal, cape sway and a couple-facing-each-other background are included.
+Upload the website files to your GitHub Pages repository. The invitation includes six scroll-driven scenes, animated bat effects, background music (autoplay attempted after 1 second; browser interaction may still be required), venue information, and an RSVP form.
 
-- Haldi: 10 February 2027
-- Vidhi: 11 February 2027
-- Wedding: 11 February 2027, 12:34 PM
-- Venue: Desai Banquets – Hotel Vivek, Ratnagiri
-- RSVP: Vishvajeet Tandale, +91 75074 52015
-
-`music.mp3` is the current instrumental. Replace with a licensed recording if you have rights to use Saajan Saajan. Upload all files to the GitHub repository root and enable GitHub Pages from Settings → Pages.
-
-
-Music behavior: the page attempts playback after 1 second. If the browser blocks autoplay with sound, music starts on the visitor’s first tap, click, or key press. This is a browser security policy and cannot be bypassed by a website.
+## Live RSVP counter
+See `SETUP-RSVP.md` and `Code.gs` to connect the form and live confirmed-guest counter to a private Google Sheet using Google Apps Script. The counter will not be live until you deploy the Apps Script web app and paste its `/exec` URL into `index.html` as described in the setup guide.
