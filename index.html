@@ -327,32 +327,35 @@ html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{overflow-x:hidden}
   <footer>Vishvajeet &amp; Vaidehi · 2027</footer>
 </main>
 
-<audio id="weddingMusic" preload="auto" loop playsinline webkit-playsinline><source src="music.mp3" type="audio/mpeg"></audio>
+<audio id="weddingMusic" preload="auto" loop playsinline><source src="music.mp3" type="audio/mpeg"></audio>
 <button class="music" id="musicToggle" type="button">♫ Play music</button>
 <script>
 const target=new Date("2027-02-11T12:34:00+05:30").getTime();
 function updateCountdown(){const d=Math.max(0,target-Date.now());const v={days:Math.floor(d/86400000),hours:Math.floor(d/3600000)%24,minutes:Math.floor(d/60000)%60,seconds:Math.floor(d/1000)%60};for(const [k,n] of Object.entries(v))document.getElementById(k).textContent=String(n).padStart(2,"0")}
 updateCountdown();setInterval(updateCountdown,1000);
-const audio=document.getElementById("weddingMusic"),toggle=document.getElementById("musicToggle");let playing=false, musicStarted=false, playPending=false;
-async function playMusic(){
-  if(musicStarted || playPending) return;
-  playPending=true;
-  try{
-    const result=audio.play();
-    if(result && typeof result.then==="function") await result;
-    playing=true;musicStarted=true;toggle.textContent="♫ Pause music";
-    // Remove fallback listeners only after playback really starts.
-    ["pointerdown","pointerup","touchstart","touchend","click","keydown"].forEach(type=>document.removeEventListener(type,startOnInteraction,true));
-  }catch(e){playing=false;toggle.textContent="♫ Tap anywhere for music"}
-  finally{playPending=false}
-}
+const audio=document.getElementById("weddingMusic"),toggle=document.getElementById("musicToggle");let playing=false, musicStarted=false;
+async function playMusic(){try{await audio.play();playing=true;musicStarted=true;toggle.textContent="♫ Pause music"}catch(e){playing=false;toggle.textContent="♫ Tap anywhere for music"}}
 function pauseMusic(){audio.pause();playing=false;toggle.textContent="♫ Play music"}
+// Stop background music when the visitor switches apps, locks the phone,
+// changes tabs, or the browser sends this page to the background.
+function pauseWhenPageLeaves(){
+  if(!audio.paused){audio.pause();playing=false;toggle.textContent="♫ Play music";}
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden") pauseWhenPageLeaves();
+});
+window.addEventListener("pagehide",pauseWhenPageLeaves);
+window.addEventListener("blur",pauseWhenPageLeaves);
+audio.addEventListener("pause",()=>{playing=false;toggle.textContent="♫ Play music"});
+audio.addEventListener("play",()=>{playing=true;toggle.textContent="♫ Pause music"});
 toggle.addEventListener("click",()=>playing?pauseMusic():playMusic());
-// Attempt audible autoplay after one second. Mobile browsers may require a gesture.
+// Try after one second. Browsers that block audible autoplay will start
+// playback on the visitor's first genuine interaction with the page.
 window.setTimeout(()=>{if(!musicStarted)playMusic()},1000);
-function startOnInteraction(){if(!musicStarted)playMusic()}
-// Listen in capture phase for a wider range of mobile browser gesture events.
-["pointerdown","pointerup","touchstart","touchend","click","keydown"].forEach(type=>document.addEventListener(type,startOnInteraction,true));
+const startOnInteraction=()=>{if(!musicStarted){playMusic()}window.removeEventListener("pointerdown",startOnInteraction);window.removeEventListener("keydown",startOnInteraction);window.removeEventListener("touchstart",startOnInteraction)};
+window.addEventListener("pointerdown",startOnInteraction,{passive:true});
+window.addEventListener("touchstart",startOnInteraction,{passive:true});
+window.addEventListener("keydown",startOnInteraction);
 // Keep all six scenes in the document flow: visitors move through them by scrolling.
 const sceneSix=document.querySelector(".cinema-scene.scene-six");
 const venueSection=document.querySelector(".page .venue");
