@@ -120,7 +120,7 @@ footer{text-align:center;padding:24px;color:#806b70;background:#08080b;font-size
 html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{overflow-x:hidden}.cinema{position:relative;inset:auto;z-index:1;display:block;overflow:visible;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transition:none}.cinema-scene{position:relative;inset:auto;display:grid;min-height:100svh;width:100%;opacity:1!important;visibility:visible!important;transform:none!important;transition:none;scroll-snap-align:start;padding:70px 22px 86px}.cinema-scene:not(.active){opacity:1!important;visibility:visible!important}.cinema-controls{display:none!important}.page{display:none!important}.cinema-scene.scene-six{display:block;min-height:100svh;padding-top:80px;padding-bottom:60px}.cinema-scene.scene-six>.scene-copy{margin:0 auto 20px}.cinema-scene.scene-six .venue,.cinema-scene.scene-six .rsvp{display:block;position:relative;max-width:760px;margin:18px auto;padding:28px 22px;background:#10090dcc;border:1px solid #8b4651}.cinema-scene.scene-six .venue h2,.cinema-scene.scene-six .rsvp h2{font-family:Cinzel,serif}.cinema-scene.scene-six .rsvp-box{max-width:560px;margin:18px auto 0}.cinema-scene.scene-six .venue-card{margin:18px auto 0}.cinema-scene.scene-six .section-inner{max-width:900px}.cinema-scene.scene-six .venue,.cinema-scene.scene-six .rsvp{padding:20px}.cinema-scene.scene-six .venue{background:transparent;border:0}.cinema-scene.scene-six .rsvp{background:#10090dcc}.cinema-scene.scene-six .venue h2{font-size:clamp(1.5rem,4vw,2.5rem)}.cinema-scene.scene-six .venue-card{background:#10090dcc;border-color:#8b4651}.cinema-scene.scene-six .rsvp-contact{color:#f1d5cb}.cinema-scene.scene-six .rsvp-box{background:#10090dcc;border-color:#8b4651}.cinema-scene.scene-six .rsvp-box input,.cinema-scene.scene-six .rsvp-box select{background:#21131a;color:#fff}.cinema-scene.scene-six .rsvp-box .submit{background:#a51c36;color:#fff}.cinema-scene.scene-six .venue .kicker,.cinema-scene.scene-six .rsvp .kicker{text-align:center}@media(max-width:600px){.cinema-scene{padding:60px 16px 80px}.cinema-scene.scene-six{padding:60px 12px}.cinema-scene.scene-six .venue,.cinema-scene.scene-six .rsvp{padding:14px}}
 
 /* Tap-to-enter opening screen */
-.tap-entry{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:#080509 url("tap-entry-cinematic.png") center center/contain no-repeat;transition:opacity .9s ease,visibility .9s ease}
+.tap-entry{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:#080509 url("tap-entry-cinematic-blank-plaque.png") center center/contain no-repeat;transition:opacity .9s ease,visibility .9s ease}
 .tap-entry::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 18%,#e43b4d22,transparent 42%),linear-gradient(0deg,#05040799,transparent 48%);pointer-events:none}
 .tap-entry.leaving{opacity:0;visibility:hidden;pointer-events:none}
 .tap-entry-inner{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;opacity:1;pointer-events:none}
@@ -128,12 +128,67 @@ html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{overflow-x:hidden}
 .tap-entry-eyebrow{position:relative;font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;color:#f0c9bd;text-shadow:0 2px 15px #000}
 .tap-entry-title{position:relative;margin:22px 0 12px;font-family:"Cinzel",serif;font-size:clamp(2.5rem,8vw,5.3rem);font-weight:500;line-height:1.04;letter-spacing:.04em;color:#fff0e9;text-shadow:0 5px 30px #000}
 .tap-entry-names{position:relative;font-family:"Cormorant Garamond",serif;font-size:clamp(1.35rem,4vw,2rem);letter-spacing:.14em;color:#f0d0c6;text-shadow:0 3px 18px #000}
+.tap-entry-names{position:absolute;left:0;right:0;bottom:18%;z-index:3;text-align:center;padding:0 12px;font-size:clamp(1.25rem,4.2vw,2.35rem);letter-spacing:.08em;color:#ffe2c7;text-shadow:0 3px 18px #000,0 0 16px #e45b3d88;pointer-events:none}
+.tap-entry-names[lang="mr"]{font-family:"Noto Serif Devanagari","Mukta","Mangal",serif;letter-spacing:0;font-weight:600}
+@media(max-width:600px){.tap-entry-names{bottom:18.5%;font-size:clamp(1.1rem,5vw,1.65rem)}}
 .tap-entry-date{position:relative;margin-top:22px;font-family:"Cinzel",serif;font-size:.8rem;letter-spacing:.25em;color:#f1c9bd}
 .tap-entry-button{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;color:transparent;font-size:0;cursor:pointer;box-shadow:none;pointer-events:auto;transition:none}
 .tap-entry-button:hover{background:transparent;filter:none}
 .tap-entry-button:focus-visible{outline:2px solid #fff0d8;outline-offset:3px;border-radius:20px}
+/* Language-aware entry label sits on the clean, text-free plaque artwork. */
+.tap-entry-button::after{content:attr(data-visible-label);position:absolute;left:32%;top:83.5%;width:36%;height:7.5%;display:grid;place-items:center;color:#ffe5c4;font-family:"Cinzel","Noto Serif Devanagari","Mukta","Mangal",serif;font-size:clamp(1rem,2.4vw,2rem);font-weight:600;letter-spacing:.13em;text-shadow:0 2px 8px #000,0 0 14px #e58a4d88;pointer-events:none;white-space:nowrap}
+@media(max-width:600px){.tap-entry-button::after{left:25%;width:50%;top:83.5%;height:7.5%;font-size:clamp(.9rem,4vw,1.35rem);letter-spacing:.06em}}
+
 @media(max-width:600px){.tap-entry{background-size:contain}}
 @media(prefers-reduced-motion:reduce){.tap-entry,.tap-entry-button{transition:none}}
+
+html[lang="mr"],html[lang="mr"] body,html[lang="mr"] button,html[lang="mr"] select,html[lang="mr"] input{font-family:"Noto Sans Devanagari","Noto Sans","Mukta","Mangal",sans-serif}
+.tap-entry-names[lang="mr"],.names-title[lang="mr"],.names[lang="mr"],.couple[lang="mr"]{font-family:"Noto Serif Devanagari","Noto Sans Devanagari","Mukta","Mangal",serif}
+/* Bilingual language selector */
+.language-picker{position:fixed;top:16px;right:16px;z-index:2147483001;display:flex;align-items:center;gap:7px;padding:7px 9px;background:rgba(12,7,10,.82);border:1px solid #9c5660;backdrop-filter:blur(8px);box-shadow:0 4px 18px #0007}
+.language-label{font:500 .65rem "DM Sans",sans-serif;letter-spacing:.08em;color:#f1d9d1}
+.language-picker select{background:#211018;color:#fff0e9;border:1px solid #9c5660;padding:6px 8px;font:500 .75rem "DM Sans",sans-serif;max-width:112px}
+body.entry-active .language-picker{z-index:2147483001}
+@media(max-width:600px){.language-picker{top:10px;right:10px;padding:5px 7px}.language-label{display:none}.language-picker select{font-size:.72rem}}
+
+
+
+/* Marathi numerals for contact number and both countdowns */
+html[lang="mr"] .rsvp-contact,
+html[lang="mr"] #days,html[lang="mr"] #hours,html[lang="mr"] #minutes,html[lang="mr"] #seconds,
+html[lang="mr"] #cinDays,html[lang="mr"] #cinHours,html[lang="mr"] #cinMinutes,html[lang="mr"] #cinSeconds{
+  font-family:"Noto Sans Devanagari","Mukta","Mangal",sans-serif;
+  font-variant-numeric:normal;
+}
+
+
+/* Marathi typography: keep natural word spacing without artificial gaps between Devanagari characters. */
+html[lang="mr"] .scene-copy,
+html[lang="mr"] .scene-copy .tiny,
+html[lang="mr"] .scene-copy h1,
+html[lang="mr"] .scene-copy .scene-sub,
+html[lang="mr"] .scene-copy .scene-date,
+html[lang="mr"] .names-title,
+html[lang="mr"] .names,
+html[lang="mr"] .hero .names,
+html[lang="mr"] .hero .kicker,
+html[lang="mr"] .hero h1,
+html[lang="mr"] .hero .message,
+html[lang="mr"] .hero .date-line,
+html[lang="mr"] .tap-entry-names,
+html[lang="mr"] .tap-entry-button::after,
+html[lang="mr"] .event-date,
+html[lang="mr"] .scene-events span,
+html[lang="mr"] .scene-events b,
+html[lang="mr"] .countdown span,
+html[lang="mr"] .cinema-countdown span,
+html[lang="mr"] footer {
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  font-family: "Noto Sans Devanagari", "Mukta", "Mangal", sans-serif;
+}
+html[lang="mr"] .scene-copy h1,
+html[lang="mr"] .names-title { line-height: 1.12 !important; }
 </style>
 <style>
 /* Scroll-first cinematic presentation */
@@ -144,7 +199,7 @@ html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{overflow-x:hidden}
 <style>
 .live-guest-counter{margin:0 auto 22px;padding:18px 14px;text-align:center;border:1px solid #a65b68;background:linear-gradient(135deg,#180b12ee,#35101dee);border-radius:12px;max-width:340px;box-shadow:0 0 28px #b3263e22}
 .counter-number{font-family:Cinzel,serif;font-size:clamp(2.5rem,8vw,4rem);line-height:1.1;color:#f5d7c5;text-shadow:0 0 18px #d42b4c88;font-variant-numeric:tabular-nums}
-.counter-label{font-size:.72rem;letter-spacing:.2em;color:#e6b7b5;margin-top:7px}.counter-note{font-size:.75rem;color:#cdb9b9;margin-top:7px}
+.counter-label{font-size:.72rem;letter-spacing:.2em;color:#e6b7b5;margin-top:7px}html[lang="mr"] .counter-label,html[lang="mr"] .counter-note{font-family:"Noto Sans Devanagari","Noto Sans","Mukta","Mangal",sans-serif;letter-spacing:0}.counter-note{font-size:.75rem;color:#cdb9b9;margin-top:7px}
 #rsvpForm button:disabled{opacity:.65;cursor:wait}
 </style>
 
@@ -161,14 +216,22 @@ html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{overflow-x:hidden}
 /* Keep every invitation scene completely out of view until entry is pressed. */
 body.entry-active { overflow:hidden !important; height:100svh !important; }
 body.entry-active #cinema, body.entry-active #musicToggle, body.entry-active .page { display:none !important; visibility:hidden !important; pointer-events:none !important; }
-body.entry-active .tap-entry { display:grid !important; position:fixed !important; inset:0 !important; z-index:2147483000 !important; background-color:#080509 !important; background-image:url("tap-entry-cinematic.png") !important; background-position:center center !important; background-size:contain !important; background-repeat:no-repeat !important; }
+body.entry-active .tap-entry { display:grid !important; position:fixed !important; inset:0 !important; z-index:2147483000 !important; background-color:#080509 !important; background-image:url("tap-entry-cinematic-blank-plaque.png") !important; background-position:center center !important; background-size:contain !important; background-repeat:no-repeat !important; }
 </style>
 
 </head>
 <body class="entry-active">
+<div class="language-picker" aria-label="Choose invitation language">
+  <label for="languageSelect" class="language-label">Language</label>
+  <select id="languageSelect" aria-label="Choose language">
+    <option value="en" selected>English</option>
+    <option value="mr">मराठी</option>
+  </select>
+</div>
 <div class="tap-entry" id="tapEntry" role="dialog" aria-modal="true" aria-label="Wedding invitation entry">
   <div class="tap-entry-inner">
-    <!-- The artwork contains the lettering; the full-screen transparent button makes it tappable without adding duplicate text. -->
+    <div class="tap-entry-names" id="tapEntryNames">Vishvajeet &amp; Vaidehi</div>
+    <!-- The plaque label and couple names are rendered dynamically for the selected language. -->
     <button class="tap-entry-button" id="tapToEnter" type="button" aria-label="Tap to enter the wedding invitation">Tap to enter</button>
   </div>
 </div>
@@ -371,7 +434,13 @@ body.entry-active .tap-entry { display:grid !important; position:fixed !importan
 <button class="music" id="musicToggle" type="button">♫ Play music</button>
 <script>
 const target=new Date("2027-02-11T12:34:00+05:30").getTime();
-function updateCountdown(){const d=Math.max(0,target-Date.now());const v={days:Math.floor(d/86400000),hours:Math.floor(d/3600000)%24,minutes:Math.floor(d/60000)%60,seconds:Math.floor(d/1000)%60};for(const [k,n] of Object.entries(v))document.getElementById(k).textContent=String(n).padStart(2,"0")}
+const marathiDigits="०१२३४५६७८९";
+function localizeDigits(value){
+  return document.documentElement.lang==="mr"
+    ? String(value).replace(/[0-9]/g,d=>marathiDigits[Number(d)])
+    : String(value);
+}
+function updateCountdown(){const d=Math.max(0,target-Date.now());const v={days:Math.floor(d/86400000),hours:Math.floor(d/3600000)%24,minutes:Math.floor(d/60000)%60,seconds:Math.floor(d/1000)%60};for(const [k,n] of Object.entries(v))document.getElementById(k).textContent=localizeDigits(String(n).padStart(2,"0"))}
 updateCountdown();setInterval(updateCountdown,1000);
 const audio=document.getElementById("weddingMusic"),toggle=document.getElementById("musicToggle");let playing=false, musicStarted=false, resumeOnReturn=false;
 const tapEntry=document.getElementById("tapEntry"),tapToEnter=document.getElementById("tapToEnter");
@@ -380,12 +449,12 @@ tapToEnter.addEventListener("click",async()=>{
   tapEntry.classList.add("leaving");
   window.setTimeout(()=>{tapEntry.remove();document.body.classList.remove("entry-active");window.scrollTo(0,0)},950);
 });
-async function playMusic(){try{await audio.play();playing=true;musicStarted=true;resumeOnReturn=false;toggle.textContent="♫ Pause music";return true}catch(e){playing=false;toggle.textContent="♫ Tap to resume music";return false}}
-function pauseMusic(){resumeOnReturn=false;audio.pause();playing=false;toggle.textContent="♫ Play music"}
+async function playMusic(){try{await audio.play();playing=true;musicStarted=true;resumeOnReturn=false;toggle.textContent=(translations[languageSelect.value]||translations.en).pause;return true}catch(e){playing=false;toggle.textContent=(translations[languageSelect.value]||translations.en).tapResume;return false}}
+function pauseMusic(){resumeOnReturn=false;audio.pause();playing=false;toggle.textContent=(translations[languageSelect.value]||translations.en).play}
 // Pause while the visitor is away, then try to resume only if music was
 // playing before the app/tab was backgrounded. A manual pause stays paused.
 function pauseWhenPageLeaves(){
-  if(!audio.paused){resumeOnReturn=true;audio.pause();playing=false;toggle.textContent="♫ Resume music";}
+  if(!audio.paused){resumeOnReturn=true;audio.pause();playing=false;toggle.textContent=(translations[languageSelect.value]||translations.en).resume;}
 }
 async function resumeWhenPageReturns(){
   if(resumeOnReturn && document.visibilityState!=="hidden") await playMusic();
@@ -396,8 +465,8 @@ document.addEventListener("visibilitychange",()=>{
 });
 window.addEventListener("pagehide",pauseWhenPageLeaves);
 window.addEventListener("pageshow",resumeWhenPageReturns);
-audio.addEventListener("pause",()=>{playing=false;if(!resumeOnReturn)toggle.textContent="♫ Play music"});
-audio.addEventListener("play",()=>{playing=true;toggle.textContent="♫ Pause music"});
+audio.addEventListener("pause",()=>{playing=false;if(!resumeOnReturn)toggle.textContent=(translations[languageSelect.value]||translations.en).play});
+audio.addEventListener("play",()=>{playing=true;toggle.textContent=(translations[languageSelect.value]||translations.en).pause});
 toggle.addEventListener("click",()=>playing?pauseMusic():playMusic());
 // Music starts from the Tap to Enter button, which provides a genuine user gesture.
 // Keep all six scenes in the document flow: visitors move through them by scrolling.
@@ -406,7 +475,7 @@ const venueSection=document.querySelector(".page .venue");
 const rsvpSection=document.querySelector(".page .rsvp");
 if(venueSection)sceneSix.appendChild(venueSection);
 if(rsvpSection)sceneSix.appendChild(rsvpSection);
-function updateCinemaCountdown(){const d=Math.max(0,target-Date.now());const v={cinDays:Math.floor(d/86400000),cinHours:Math.floor(d/3600000)%24,cinMinutes:Math.floor(d/60000)%60,cinSeconds:Math.floor(d/1000)%60};for(const [k,n] of Object.entries(v)){const el=document.getElementById(k);if(el)el.textContent=String(n).padStart(2,"0")}}
+function updateCinemaCountdown(){const d=Math.max(0,target-Date.now());const v={cinDays:Math.floor(d/86400000),cinHours:Math.floor(d/3600000)%24,cinMinutes:Math.floor(d/60000)%60,cinSeconds:Math.floor(d/1000)%60};for(const [k,n] of Object.entries(v)){const el=document.getElementById(k);if(el)el.textContent=localizeDigits(String(n).padStart(2,"0"))}}
 updateCinemaCountdown();setInterval(updateCinemaCountdown,1000);
 
 const form=document.getElementById("rsvpForm"),att=document.getElementById("attendance"),wrap=document.getElementById("guestCountWrap"),count=document.getElementById("guestCount");
@@ -417,19 +486,132 @@ const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbx8qjmr46ft-nQlEL
 const totalEl=document.getElementById("confirmedGuestTotal"),statusEl=document.getElementById("rsvpStatus");
 async function refreshGuestTotal(){
   if(RSVP_ENDPOINT.startsWith("PASTE_")){totalEl.textContent="—";statusEl.textContent="Guest counter will appear after setup";return;}
-  try{const r=await fetch(RSVP_ENDPOINT+"?action=count",{cache:"no-store"});const data=await r.json();if(!r.ok||!data.ok)throw new Error("count unavailable");totalEl.textContent=String(data.confirmedGuests);statusEl.textContent="Live total · Thank you for responding";}
-  catch(err){statusEl.textContent="Guest count temporarily unavailable";}
+  try{const r=await fetch(RSVP_ENDPOINT+"?action=count",{cache:"no-store"});const data=await r.json();if(!r.ok||!data.ok)throw new Error("count unavailable");totalEl.dataset.rawTotal=String(data.confirmedGuests);totalEl.textContent=localizeDigits(data.confirmedGuests);statusEl.textContent=(translations[languageSelect.value]||translations.en).liveTotal;}
+  catch(err){statusEl.textContent=(translations[languageSelect.value]||translations.en).counterUnavailable;}
 }
 refreshGuestTotal();setInterval(refreshGuestTotal,60000);
 form.addEventListener("submit",async e=>{
  e.preventDefault();const name=document.getElementById("guestName").value.trim();if(!name||!att.value)return;
  if(RSVP_ENDPOINT.startsWith("PASTE_")){statusEl.textContent="RSVP is not connected yet. Please WhatsApp Vishvajeet directly.";const msg="Wedding RSVP – Vishvajeet & Vaidehi\nName / Family: "+name+"\nAttendance: "+att.value+"\nNumber of guests: "+(att.value.startsWith("Yes")?count.value:"0");window.open("https://wa.me/917507452015?text="+encodeURIComponent(msg),"_blank","noopener");return;}
  const guests=att.value.startsWith("Yes")?Number(count.value.replace("+","")):0;
- const payload={name,attendance:att.value,guests};const btn=form.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Submitting…";
- try{await fetch(RSVP_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});statusEl.textContent="Thank you! Your RSVP has been submitted.";form.reset();wrap.hidden=true;count.required=false;setTimeout(refreshGuestTotal,2500);}
- catch(err){statusEl.textContent="Could not submit. Please WhatsApp Vishvajeet directly.";}
- finally{btn.disabled=false;btn.textContent="Confirm your presence ↗";}
+ const payload={name,attendance:att.value,guests};const btn=form.querySelector("button[type=submit]");btn.disabled=true;btn.textContent=(translations[languageSelect.value]||translations.en).submit;
+ try{await fetch(RSVP_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});statusEl.textContent=(translations[languageSelect.value]||translations.en).thanks;form.reset();wrap.hidden=true;count.required=false;setTimeout(refreshGuestTotal,2500);}
+ catch(err){statusEl.textContent=(translations[languageSelect.value]||translations.en).submitFail;}
+ finally{btn.disabled=false;btn.textContent=(translations[languageSelect.value]||translations.en).confirm;}
 });
+
+// English / Marathi language support. RSVP values sent to the existing endpoint
+// remain unchanged; only the visitor-facing labels are translated.
+const languageSelect=document.getElementById("languageSelect");
+const translations={
+ en:{
+  language:"Language",coupleNames:"Vishvajeet & Vaidehi",venueName:"Desai Banquets – Hotel Vivek",venueDate:"11 February 2027 · 12:34 PM",ratnagiriDate:"RATNAGIRI · 11 FEBRUARY 2027",phoneLabel:"Vishvajeet Tandale",entryLabel:"Tap to enter the wedding invitation",
+  sceneTiny:["The wait is almost over","A new chapter begins","Two hearts · One forever","The final countdown begins","Three celebrations · One story","The destination"],
+  sceneHeads:["THE WEDDING<br>IS ANNOUNCED","IT'S<br>OFFICIAL","Vishvajeet<br><span>&amp;</span><br>Vaidehi","11 · 02 · 2027","THE<br>CELEBRATIONS","THE WEDDING<br>VENUE"],
+  sceneSubs:["Vishvajeet & Vaidehi","WE ARE GETTING MARRIED","SAVE THE DATE","UNTIL FOREVER BEGINS","","DESAI BANQUETS – HOTEL VIVEK"],
+  sceneRsvp:"BE THERE TO MAKE OUR STORY COMPLETE",
+  days:"DAYS",hours:"HOURS",minutes:"MINUTES",seconds:"SECONDS",
+  events:[["01 · HALDI","10 FEBRUARY 2027"],["02 · VIDHI","11 FEBRUARY 2027"],["03 · THE WEDDING","11 FEBRUARY 2027 · 12:34 PM"]],
+  begin:"Begin the story ✦",skip:"Skip to invitation ↓",
+  heroTiny:"The wait is over",heroHead:"IT'S OFFICIAL",heroMessage:"We are getting married",heroDate:"11 February 2027 · Ratnagiri",
+  storyTiny:"A new chapter begins",storyHead:"Save the date",storyText:"Two hearts, one journey, and a lifetime of memories waiting to be written. Join us as we begin forever.",
+  countdownTiny:"The final countdown begins",
+  festivitiesTiny:"Three celebrations · One story",festivitiesHead:"Our wedding festivities",
+  eventNames:["Haldi","Vidhi","The Wedding"],eventDescriptions:["A little sunshine, laughter and blessings","Sacred traditions with our loved ones","The moment our forever begins"],
+  venueTiny:"The destination",venueHead:"The wedding venue",venueLocation:"Ratnagiri · Maharashtra · India",venueAddress:"Mal Naka, Ratnagiri – 415612, Maharashtra, India",viewLocation:"View location ↗",
+  rsvpTiny:"Be there to make our story complete",rsvpHead:"Kindly RSVP",guestLabel:"GUESTS CONFIRMED",loading:"Loading guest count…",
+  nameLabel:"Your name / Family name",namePlaceholder:"Enter your name",attendanceLabel:"Will you be attending?",pleaseSelect:"Please select",
+  yes:"Yes, happily attending",no:"Sorry, unable to attend",countLabel:"Number of guests (including yourself)",confirm:"Confirm your presence ↗",
+  whatsapp:"Prefer WhatsApp? Message us",closing:"With love and blessings",closingText:"Be there to make this story complete. We can't wait to celebrate with you.",
+  play:"♫ Play music",pause:"♫ Pause music",resume:"♫ Resume music",tapResume:"♫ Tap to resume music",
+  liveTotal:"Live total · Thank you for responding",counterUnavailable:"Guest count temporarily unavailable",
+  submit:"Submitting…",thanks:"Thank you! Your RSVP has been submitted.",submitFail:"Could not submit. Please WhatsApp Vishvajeet directly."
+ },
+ mr:{
+  language:"भाषा",coupleNames:"विश्वजीत आणि वैदेही",venueName:"देसाई बँक्वेट्स – हॉटेल विवेक",venueDate:"११ फेब्रुवारी २०२७ · दुपारी १२:३४",ratnagiriDate:"रत्नागिरी · ११ फेब्रुवारी २०२७",phoneLabel:"विश्वजीत तांदळे",entryLabel:"लग्नपत्रिका पाहण्यासाठी स्पर्श करा",
+  sceneTiny:["प्रतीक्षा आता संपत आली आहे","एका नव्या पर्वाची सुरुवात","दोन मने · एक अनंत साथ","लग्नसोहळ्याची उलटगणती","तीन सोहळे · एक सुंदर कथा","लग्नस्थळ"],
+  sceneHeads:["लग्नाची<br>आनंदवार्ता","आम्ही<br>लग्न करतोय","विश्वजीत<br><span>आणि</span><br>वैदेही","११ · ०२ · २०२७","तीन<br>सोहळे","लग्नाचे<br>स्थळ"],
+  sceneSubs:["विश्वजीत आणि वैदेही","आमचा विवाह ठरला आहे","तारीख लक्षात ठेवा","आयुष्यभराच्या साथीची सुरुवात","","देसाई बँक्वेट्स – हॉटेल विवेक"],
+  sceneRsvp:"आमच्या आनंदात सहभागी व्हा",
+  days:"दिवस",hours:"तास",minutes:"मिनिटे",seconds:"सेकंद",
+  events:[["०१ · हळद","१० फेब्रुवारी २०२७"],["०२ · विधी","११ फेब्रुवारी २०२७"],["०३ · विवाहसोहळा","११ फेब्रुवारी २०२७ · दुपारी १२:३४"]],
+  begin:"कथा सुरू करा ✦",skip:"लग्नपत्रिकेकडे जा ↓",
+  heroTiny:"प्रतीक्षा आता संपली",heroHead:"आमचा विवाह ठरला आहे",heroMessage:"आम्ही लग्न करीत आहोत",heroDate:"११ फेब्रुवारी २०२७ · रत्नागिरी",
+  storyTiny:"एका नव्या पर्वाची सुरुवात",storyHead:"तारीख लक्षात ठेवा",storyText:"दोन मने, एक प्रवास आणि आयुष्यभर जपाव्यात अशा असंख्य आठवणी… आमच्या नव्या आयुष्याच्या सुरुवातीला आपण आवर्जून सहभागी व्हा.",
+  countdownTiny:"लग्नसोहळ्याची उलटगणती",
+  festivitiesTiny:"तीन सोहळे · एक सुंदर कथा",festivitiesHead:"लग्नाचे मंगल सोहळे",
+  eventNames:["हळद","विधी","विवाहसोहळा"],eventDescriptions:["आनंद, हसू आणि शुभाशीर्वादांची रंगत","आप्तेष्टांच्या साक्षीने पारंपरिक विधी","आमच्या नव्या आयुष्याची मंगल सुरुवात"],
+  venueTiny:"लग्नस्थळ",venueHead:"विवाहाचे ठिकाण",venueLocation:"रत्नागिरी · महाराष्ट्र · भारत",venueAddress:"माळ नाका, रत्नागिरी – ४१५६१२, महाराष्ट्र, भारत",viewLocation:"मार्ग पहा ↗",
+  rsvpTiny:"आमच्या आनंदात सहभागी व्हा",rsvpHead:"आपली उपस्थिती कळवा",guestLabel:"उपस्थिती निश्चित केलेले पाहुणे",loading:"पाहुण्यांची संख्या लोड होत आहे…",
+  nameLabel:"आपले नाव / कुटुंबाचे नाव",namePlaceholder:"आपले नाव लिहा",attendanceLabel:"आपण उपस्थित राहणार आहात का?",pleaseSelect:"कृपया निवडा",
+  yes:"होय, आनंदाने उपस्थित राहू",no:"क्षमस्व, उपस्थित राहता येणार नाही",countLabel:"पाहुण्यांची संख्या (आपल्यासह)",confirm:"उपस्थिती निश्चित करा ↗",
+  whatsapp:"व्हॉट्सॲपवर संदेश पाठवा",closing:"सप्रेम आमंत्रण व शुभाशीर्वाद",closingText:"या आनंदाच्या क्षणी आपण उपस्थित राहावे, हीच आमची इच्छा. आपली आतुरतेने वाट पाहत आहोत.",
+  play:"♫ संगीत सुरू करा",pause:"♫ संगीत थांबवा",resume:"♫ संगीत पुन्हा सुरू करा",tapResume:"♫ संगीत सुरू करण्यासाठी स्पर्श करा",
+  liveTotal:"एकूण उपस्थिती · प्रतिसादाबद्दल धन्यवाद",counterUnavailable:"पाहुण्यांची संख्या सध्या उपलब्ध नाही",
+  submit:"पाठवत आहे…",thanks:"धन्यवाद! आपला प्रतिसाद नोंदवला आहे.",submitFail:"प्रतिसाद पाठवता आला नाही. कृपया विश्वजीत यांना व्हॉट्सॲप करा."
+ }
+};
+function setText(el,value,html=false){if(el){if(html)el.innerHTML=value;else el.textContent=value}}
+function applyLanguage(lang){
+ const t=translations[lang]||translations.en;document.documentElement.lang=lang;
+ setText(document.querySelector(".language-label"),t.language);
+ const tap=document.getElementById("tapToEnter");if(tap){tap.setAttribute("aria-label",t.entryLabel);tap.dataset.language=lang;tap.dataset.visibleLabel=lang==="mr"?"प्रवेशासाठी स्पर्श करा":"TAP TO ENTER";tap.textContent=lang==="mr"?"प्रवेशासाठी स्पर्श करा":"TAP TO ENTER";}
+ const entryNames=document.getElementById("tapEntryNames");if(entryNames){entryNames.innerHTML=lang==="mr"?"विश्वजीत आणि वैदेही":"Vishvajeet &amp; Vaidehi";entryNames.lang=lang;}
+ document.querySelectorAll(".scene-three .scene-date,.names-title,.names,.hero .names,.closing .couple,footer").forEach(el=>{if(el.matches(".names-title")){el.innerHTML=lang==="mr"?"विश्वजीत<br><span>आणि</span><br>वैदेही":"Vishvajeet<br><span>&amp;</span><br>Vaidehi";}else if(el.matches(".closing .couple")){el.innerHTML=lang==="mr"?"विश्वजीत<br>आणि<br>वैदेही":"Vishvajeet<br>&amp;<br>Vaidehi";}else{el.textContent=t.coupleNames+(el.matches("footer")?" · 2027":"");}});
+ const contact=document.querySelector(".rsvp-contact");if(contact)contact.textContent=(lang==="mr"?"विश्वजीत तांदळे":"Vishvajeet Tandale")+" · +91 75074 52015";
+ const scenes=[...document.querySelectorAll(".cinema-scene")];
+ scenes.forEach((scene,i)=>{
+  setText(scene.querySelector(".tiny"),t.sceneTiny[i]);
+  setText(scene.querySelector("h1"),t.sceneHeads[i],true);
+  if(scene.querySelector(".scene-sub"))setText(scene.querySelector(".scene-sub"),t.sceneSubs[i]);
+  if(i===1)setText(scene.querySelector(".scene-date"),lang==="mr"?"विश्वजीत आणि वैदेही":"Vishvajeet & Vaidehi");
+  if(i===5)setText(scene.querySelector(".scene-rsvp"),t.sceneRsvp);
+ });
+ const cd=document.querySelectorAll(".cinema-countdown span");[t.days,t.hours,t.minutes,t.seconds].forEach((v,i)=>setText(cd[i],v));
+ const eventRows=document.querySelectorAll(".scene-events > div");eventRows.forEach((row,i)=>{setText(row.querySelector("b"),t.events[i][0]);setText(row.querySelector("span"),t.events[i][1]);});
+ setText(document.getElementById("startCinema"),t.begin);setText(document.getElementById("skipCinema"),t.skip);
+ const set=(sel,v,html=false)=>setText(document.querySelector(sel),v,html);
+  // Complete Marathi coverage for the venue, dates, countdown and event schedule.
+  if(contact)contact.textContent=t.phoneLabel+" · +91 75074 52015";if(contact&&lang==="mr")contact.textContent=localizeDigits(contact.textContent);
+  setText(document.querySelector(".scene-six .scene-sub"),t.venueName);
+  setText(document.querySelector(".scene-six .scene-date"),t.ratnagiriDate);
+  const vc=document.querySelector(".venue-card");if(vc){setText(vc.querySelector("h3"),t.venueName);const ps=vc.querySelectorAll("p");if(ps[0])setText(ps[0],lang==="mr"?"माळ नाका, रत्नागिरी – ४१५६१२, महाराष्ट्र, भारत":"Mal Naka, Ratnagiri – 415612, Maharashtra, India");if(ps[1])setText(ps[1],t.venueDate);}
+  setText(document.querySelector(".hero .date-line"),lang==="mr"?"११ फेब्रुवारी २०२७ · रत्नागिरी":t.heroDate);
+  setText(document.querySelector(".scene-one .scene-date"),lang==="mr"?"११ · ०२ · २०२७":"11 · 02 · 2027");
+  setText(document.querySelector(".scene-three .scene-date"),lang==="mr"?"११ · ०२ · २०२७":"11 · 02 · 2027");
+  setText(document.querySelector(".scene-four h1"),lang==="mr"?"११ · ०२ · २०२७":"11 · 02 · 2027");
+  setText(document.querySelector(".countdown-section h2"),lang==="mr"?"११ · ०२ · २०२७":"11 · 02 · 2027");
+  document.querySelectorAll(".event-date").forEach((el,i)=>setText(el,lang==="mr"?["१०.०२.२०२७","११.०२.२०२७","११.०२.२०२७ · १२:३४"][i]:["10.02.2027","11.02.2027","11.02.2027 · 12:34 PM"][i]));
+  document.querySelectorAll(".scene-events > div span").forEach((el,i)=>setText(el,lang==="mr"?["१० फेब्रुवारी २०२७","११ फेब्रुवारी २०२७","११ फेब्रुवारी २०२७ · दुपारी १२:३४"][i]:["10 FEBRUARY 2027","11 FEBRUARY 2027","11 FEBRUARY 2027 · 12:34 PM"][i]));
+  document.querySelectorAll(".scene-events > div b").forEach((el,i)=>setText(el,lang==="mr"?["०१ · हळद","०२ · विधी","०३ · विवाहसोहळा"][i]:["01 · HALDI","02 · VIDHI","03 · THE WEDDING"][i]));
+  document.querySelectorAll(".tap-entry-names,.names-title,.names,.closing .couple").forEach(el=>el.lang=lang);
+  const wa=document.querySelector(".whatsapp-contact");if(wa)wa.setAttribute("aria-label",lang==="mr"?"विश्वजीत यांना व्हॉट्सॲपवर संपर्क करा":"Contact Vishvajeet on WhatsApp");
+
+ set(".hero .kicker",t.heroTiny);set(".hero h1",t.heroHead);set(".hero .message",t.heroMessage);set(".hero .date-line",t.heroDate);
+
+ set(".story .kicker",t.storyTiny);set(".story h2",t.storyHead);set(".story p",t.storyText);
+ set(".countdown-section .kicker",t.countdownTiny);
+ document.querySelectorAll(".countdown span").forEach((el,i)=>setText(el,[t.days,t.hours,t.minutes,t.seconds][i]));
+ set(".events .kicker",t.festivitiesTiny);set(".events h2",t.festivitiesHead);
+ document.querySelectorAll(".event").forEach((el,i)=>{setText(el.querySelector("h3"),t.eventNames[i]);setText(el.querySelector("p"),t.eventDescriptions[i]);});
+ set(".venue .kicker",t.venueTiny);set(".venue h2",t.venueHead);set(".venue-card .kicker",t.venueLocation);set(".venue-card p",t.venueAddress);set(".map-link",t.viewLocation);
+ set(".rsvp .kicker",t.rsvpTiny);set(".rsvp h2",t.rsvpHead);set(".counter-label",t.guestLabel);
+ const labels=document.querySelectorAll("#rsvpForm label");[t.nameLabel,t.attendanceLabel,t.countLabel].forEach((v,i)=>setText(labels[i],v));
+ const name=document.getElementById("guestName");if(name)name.placeholder=t.namePlaceholder;
+ const attendance=document.getElementById("attendance");if(attendance){attendance.options[0].text=t.pleaseSelect;attendance.options[1].text=t.yes;attendance.options[2].text=t.no;}
+ const guestCount=document.getElementById("guestCount");if(guestCount){["1","2","3","4","5","6","7","8","9","10+"].forEach((v,i)=>{if(guestCount.options[i])guestCount.options[i].text=lang==="mr"?localizeDigits(v):v;});}
+ const total=document.getElementById("confirmedGuestTotal");if(total&&total.dataset.rawTotal!==undefined)total.textContent=localizeDigits(total.dataset.rawTotal);
+ const counterStatus=document.getElementById("rsvpStatus");if(counterStatus){if(/Live total|एकूण उपस्थिती/.test(counterStatus.textContent))counterStatus.textContent=t.liveTotal;else if(/temporarily unavailable|सध्या उपलब्ध नाही/.test(counterStatus.textContent))counterStatus.textContent=t.counterUnavailable;}
+ const submit=document.querySelector("#rsvpForm button[type=submit]");if(submit)submit.textContent=t.confirm;
+ set(".whatsapp-contact", "☏ "+t.whatsapp);
+ set(".closing .kicker",t.closing);set(".closing p",t.closingText);
+ const music=document.getElementById("musicToggle");if(music)music.textContent=playing?t.pause:t.play;
+ const status=document.getElementById("rsvpStatus");if(status&&/Loading guest count|पाहुण्यांची संख्या लोड/.test(status.textContent))status.textContent=t.loading;
+ localStorage.setItem("vvInvitationLanguage",lang);
+}
+const savedLanguage=localStorage.getItem("vvInvitationLanguage")||"en";
+languageSelect.value=savedLanguage;languageSelect.addEventListener("change",()=>applyLanguage(languageSelect.value));applyLanguage(savedLanguage);
+
 </script>
 </body>
 
