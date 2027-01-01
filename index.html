@@ -133,6 +133,11 @@ html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{overflow-x:hidden}
 #rsvpForm button:disabled{opacity:.65;cursor:wait}
 </style>
 
+<style>
+.whatsapp-contact{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:16px auto 0;padding:13px 16px;border:1px solid #4b9b70;background:#123b2a;color:#f4fff8;text-decoration:none;font-family:inherit;font-size:.95rem;letter-spacing:.02em;transition:background .2s ease,border-color .2s ease}
+.whatsapp-contact:hover,.whatsapp-contact:focus-visible{background:#185239;border-color:#79c99a;outline:2px solid #79c99a;outline-offset:3px}
+.whatsapp-contact span{font-size:1.2rem}
+</style>
 </head>
 <body>
 <div class="cinema" id="cinema" aria-label="Cinematic wedding announcement">
@@ -315,6 +320,9 @@ html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{overflow-x:hidden}
           </div>
           <button class="submit" type="submit">Confirm your presence ↗</button>
         </form>
+        <a class="whatsapp-contact" href="https://wa.me/917507452015?text=Hello%20Vishvajeet%2C%20thank%20you%20for%20the%20wedding%20invitation.%20I%20would%20like%20to%20confirm%20my%20attendance." target="_blank" rel="noopener noreferrer" aria-label="Contact Vishvajeet on WhatsApp">
+          <span aria-hidden="true">☏</span> Prefer WhatsApp? Message us
+        </a>
       </div>
     </div>
   </section>
@@ -333,20 +341,24 @@ html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{overflow-x:hidden}
 const target=new Date("2027-02-11T12:34:00+05:30").getTime();
 function updateCountdown(){const d=Math.max(0,target-Date.now());const v={days:Math.floor(d/86400000),hours:Math.floor(d/3600000)%24,minutes:Math.floor(d/60000)%60,seconds:Math.floor(d/1000)%60};for(const [k,n] of Object.entries(v))document.getElementById(k).textContent=String(n).padStart(2,"0")}
 updateCountdown();setInterval(updateCountdown,1000);
-const audio=document.getElementById("weddingMusic"),toggle=document.getElementById("musicToggle");let playing=false, musicStarted=false;
-async function playMusic(){try{await audio.play();playing=true;musicStarted=true;toggle.textContent="♫ Pause music"}catch(e){playing=false;toggle.textContent="♫ Tap anywhere for music"}}
-function pauseMusic(){audio.pause();playing=false;toggle.textContent="♫ Play music"}
-// Stop background music when the visitor switches apps, locks the phone,
-// changes tabs, or the browser sends this page to the background.
+const audio=document.getElementById("weddingMusic"),toggle=document.getElementById("musicToggle");let playing=false, musicStarted=false, resumeOnReturn=false;
+async function playMusic(){try{await audio.play();playing=true;musicStarted=true;resumeOnReturn=false;toggle.textContent="♫ Pause music";return true}catch(e){playing=false;toggle.textContent="♫ Tap to resume music";return false}}
+function pauseMusic(){resumeOnReturn=false;audio.pause();playing=false;toggle.textContent="♫ Play music"}
+// Pause while the visitor is away, then try to resume only if music was
+// playing before the app/tab was backgrounded. A manual pause stays paused.
 function pauseWhenPageLeaves(){
-  if(!audio.paused){audio.pause();playing=false;toggle.textContent="♫ Play music";}
+  if(!audio.paused){resumeOnReturn=true;audio.pause();playing=false;toggle.textContent="♫ Resume music";}
+}
+async function resumeWhenPageReturns(){
+  if(resumeOnReturn && document.visibilityState!=="hidden") await playMusic();
 }
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="hidden") pauseWhenPageLeaves();
+  else resumeWhenPageReturns();
 });
 window.addEventListener("pagehide",pauseWhenPageLeaves);
-window.addEventListener("blur",pauseWhenPageLeaves);
-audio.addEventListener("pause",()=>{playing=false;toggle.textContent="♫ Play music"});
+window.addEventListener("pageshow",resumeWhenPageReturns);
+audio.addEventListener("pause",()=>{playing=false;if(!resumeOnReturn)toggle.textContent="♫ Play music"});
 audio.addEventListener("play",()=>{playing=true;toggle.textContent="♫ Pause music"});
 toggle.addEventListener("click",()=>playing?pauseMusic():playMusic());
 // Try after one second. Browsers that block audible autoplay will start
